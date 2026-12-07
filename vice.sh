@@ -6,11 +6,13 @@ wget https://mirror.cs.jmu.edu/pub/msys2/mingw/mingw64/mingw-w64-x86_64-ffmpeg4.
 wget https://mirror.cs.jmu.edu/pub/msys2/mingw/mingw64/mingw-w64-x86_64-celt-0.11.3-5-any.pkg.tar.zst
 wget https://mirror.cs.jmu.edu/pub/msys2/mingw/mingw64/mingw-w64-x86_64-libpcap-1.11.0-1-any.pkg.tar.zst
 wget https://mirror.cs.jmu.edu/pub/msys2/mingw/mingw64/mingw-w64-x86_64-xa65-2.3.14-1-any.pkg.tar.zst
+wget https://mirror.cs.jmu.edu/pub/msys2/mingw/mingw64/mingw-w64-x86_64-icoutils-0.32.3-3-any.pkg.tar.zst
 pacman -U --noconfirm ./mingw-w64-x86_64-libpcap-1.11.0-1-any.pkg.tar.zst
 pacman -U --noconfirm ./mingw-w64-x86_64-xa65-2.3.14-1-any.pkg.tar.zst
+pacman -U --noconfirm ./mingw-w64-x86_64-icoutils-0.32.3-3-any.pkg.tar.zst
 pacman -U --noconfirm mingw-w64-x86_64-celt-0.11.3-5-any.pkg.tar.zst ./mingw-w64-x86_64-ffmpeg4.4-4.4.6-7-any.pkg.tar.zst
 pacman -U --noconfirm mingw-w64-x86_64-xa65 mingw-w64-x86_64-libpcap mingw-w64-x86_64-curl
-pacman -Sy --noconfirm flex bison dos2unix
+pacman -U --noconfirm mingw-w64-x86_64-xa65 mingw-w64-x86_64-libpcap mingw-w64-x86_64-curl
 
 pacman -Sy --noconfirm mingw-w64-x86_64-icoutils
 
