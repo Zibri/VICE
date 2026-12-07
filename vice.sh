@@ -14,7 +14,7 @@ pacman -U --noconfirm mingw-w64-x86_64-celt-0.11.3-5-any.pkg.tar.zst ./mingw-w64
 pacman -U --noconfirm mingw-w64-x86_64-xa65 mingw-w64-x86_64-libpcap mingw-w64-x86_64-curl
 pacman -U --noconfirm mingw-w64-x86_64-xa65 mingw-w64-x86_64-libpcap mingw-w64-x86_64-curl
 
-pacman -Sy --noconfirm mingw-w64-x86_64-icoutils
+pacman -S --needed --noconfirm flex bison
 
 svn checkout svn://svn.code.sf.net/p/vice-emu/code/trunk/vice vice
 
