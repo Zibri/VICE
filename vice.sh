@@ -17,12 +17,12 @@ echo " PATH: $PATH"
 echo "========================================"
 
 # ============================================================
-# 1. Update MSYS2
+# 1. Synchronize MSYS2 package databases
 # ============================================================
 
-echo "Updating MSYS2 package databases..."
+echo "Synchronizing MSYS2 package databases..."
 
-pacman -Syu --noconfirm
+pacman -Sy --noconfirm
 
 # ============================================================
 # 2. Install essential build dependencies
@@ -66,15 +66,19 @@ pacman -S --needed --noconfirm \
 echo "Checking SDL2_image..."
 
 if pacman -Si mingw-w64-x86_64-SDL2_image >/dev/null 2>&1; then
+
     pacman -S --needed --noconfirm \
         mingw-w64-x86_64-SDL2_image
+
 else
+
     echo "WARNING: SDL2_image package not available."
-    echo "Continuing without it."
+    echo "Continuing without SDL2_image."
+
 fi
 
 # ============================================================
-# 4. Verify compiler and build tools
+# 4. Verify build environment
 # ============================================================
 
 echo "========================================"
@@ -82,12 +86,14 @@ echo " Checking build environment"
 echo "========================================"
 
 for tool in gcc cc autoconf automake make patch; do
+
     if ! command -v "$tool" >/dev/null 2>&1; then
         echo "ERROR: Missing required tool: $tool"
         exit 1
     fi
 
     echo "$tool: $(command -v "$tool")"
+
 done
 
 gcc --version
@@ -111,11 +117,13 @@ PACKAGES=(
 )
 
 for package in "${PACKAGES[@]}"; do
+
     echo "Downloading $package"
 
     wget -q --show-progress \
         "$BASE_URL/$package" \
         -O "$package"
+
 done
 
 # ============================================================
@@ -137,9 +145,19 @@ pacman -U --noconfirm --needed \
 
 echo "Checking out VICE source..."
 
-svn checkout \
-    svn://svn.code.sf.net/p/vice-emu/code/trunk/vice \
-    vice
+if [[ -d vice/.svn ]]; then
+
+    echo "VICE source already exists. Updating..."
+
+    svn update vice
+
+else
+
+    svn checkout \
+        svn://svn.code.sf.net/p/vice-emu/code/trunk/vice \
+        vice
+
+fi
 
 export USE_SVN_REVISION=1
 
@@ -198,8 +216,10 @@ if [[ -f "$PATCH_FILE" ]]; then
     patch -p0 < "$PATCH_FILE"
 
 else
+
     echo "ERROR: Patch file not found: $PATCH_FILE"
     exit 1
+
 fi
 
 # ============================================================
